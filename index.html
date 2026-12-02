@@ -3,82 +3,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Gaming Service</title>
+  <title>SHIYUE CLUB ✦ 誓约</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
+    :root {
+      --bg-deep: #090b1a;
+      --bg-mid: #131838;
+      --accent-blue: #60a5fa;
+      --accent-purple: #a855f7;
+      --accent-soft: #c4b5fd;
+      --text-white: #f8fafc;
+      --text-muted: #cbd5e1;
+      --glass-bg: rgba(23, 28, 62, 0.55);
+      --glass-border: rgba(168, 85, 247, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      text-align: center;
     }
-    header {
-      padding: 60px 20px;
-      background: linear-gradient(135deg, #1e1b4b, #312e81);
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #070913 100%);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
     }
-    h1 { margin: 0 0 10px; font-size: 2.5rem; }
-    p { color: #cbd5e1; max-width: 600px; margin: 0 auto 20px; }
-    .btn {
-      display: inline-block;
-      background-color: #6366f1;
-      color: white;
-      padding: 12px 28px;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
+
+    /* Twinkling Starry Background */
+    .stars, .stars2 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
-    .btn:hover { background-color: #4f46e5; }
-    .container {
-      max-width: 900px;
-      margin: 40px auto;
+
+    .stars {
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 80px 120px, #c4b5fd, transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, #93c5fd, transparent),
+        radial-gradient(2px 2px at 220px 180px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 300px 90px, #e9d5ff, transparent),
+        radial-gradient(2px 2px at 370px 210px, #60a5fa, transparent);
+      background-size: 400px 250px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    .stars2 {
+      background-image:
+        radial-gradient(1px 1px at 50px 90px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 130px 200px, #a855f7, transparent),
+        radial-gradient(1px 1px at 260px 40px, #bfdbfe, transparent),
+        radial-gradient(2px 2px at 340px 150px, #ffffff, transparent);
+      background-size: 380px 240px;
+      animation: twinkle 6s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
       padding: 0 20px;
+    }
+
+    /* Hero Section */
+    header {
+      text-align: center;
+      padding: 80px 20px 55px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.15);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bae6fd;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd, #d8b4fe, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .divider {
+      color: var(--accent-soft);
+      letter-spacing: 6px;
+      font-size: 0.9rem;
+      margin: 18px 0 28px;
+      opacity: 0.85;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(96, 165, 250, 0.7);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      color: #e9d5ff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(168, 85, 247, 0.2);
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 50px 0 24px;
+      color: #e0e7ff;
+      letter-spacing: 1px;
+    }
+
+    /* Glass Cards */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
+
     .card {
-      background-color: #1e293b;
-      padding: 25px;
-      border-radius: 12px;
-      border: 1px solid #334155;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    footer {
-      padding: 30px;
-      color: #64748b;
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.75);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(96, 165, 250, 0.16);
+      color: #93c5fd;
+      font-weight: 600;
       font-size: 0.9rem;
+    }
+
+    /* Steps Box */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .step-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #a855f7);
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Notice / Rules Box */
+    .notice-box {
+      margin-top: 45px;
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(168, 85, 247, 0.14));
+      border: 1px solid rgba(196, 181, 253, 0.35);
+    }
+
+    .notice-box h3 {
+      color: #ddd6fe;
+      margin-bottom: 10px;
+    }
+
+    .notice-box ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .notice-box li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 20px 35px;
+      color: #94a3b8;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Your Brand Name</h1>
-    <p>Fast, reliable, and friendly gaming services across multiple servers and time zones.</p>
-    <a href="https://discord.com" class="btn">Join Our Discord</a>
-  </header>
+  <div class="stars"></div>
+  <div class="stars2"></div>
 
-  <section class="container">
-    <div class="card">
-      <h3>Service Package 1</h3>
-      <p>Short description of what is included in this tier.</p>
-      <strong>£10 / session</strong>
-    </div>
-    <div class="card">
-      <h3>Service Package 2</h3>
-      <p>Short description of what is included in this tier.</p>
-      <strong>£20 / session</strong>
-    </div>
-    <div class="card">
-      <h3>Custom Orders</h3>
-      <p>Contact us directly for custom bundles or long-term bookings.</p>
-      <strong>DM for Quote</strong>
-    </div>
-  </section>
+  <div class="wrapper">
+    <header>
+      <div class="badge">🦋 ASIA • NA • EU SERVERS</div>
+      <h1>SHIYUE CLUB ✦ 誓约</h1>
+      <p class="tagline">
+        Your dreamy gaming companion &amp; team hub. Friendly teammates, rank support, and multi-timezone hosting tailored to your schedule.
+      </p>
+      <div class="divider">─── ⋆⋅☆⋅⋆ ───</div>
+      <div class="btn-group">
+        <a href="#services" class="btn-primary">✦ Explore Services</a>
+        <a href="https://discord.com" target="_blank" class="btn-secondary">Join Our Discord</a>
+      </div>
+    </header>
 
-  <footer>
-    &copy; 2026 Your Brand Name. All rights reserved.
-  </footer>
+    <section id="services">
+      <h2 class="section-title">✧ Featured Services ✧</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-icon">🌙</span>
+          <h3>Companion &amp; Duo Sessions</h3>
+          <p>Chill voice-chat games, casual matches, or late-night sessions with verified, friendly companions.</p>
+          <span class="price-tag">Hourly / Per Match</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🦋</span>
+          <h3>Rank &amp; Team Hosting</h3>
+          <p>Coordinated squad runs and dedicated team lobbies across Asia, NA, and EU time zones.</p>
+          <span class="price-tag">Custom Packages</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">✨</span>
+          <h3>VIP &amp; Custom Orders</h3>
+          <p>Long-term bookings, event teams, or tailored requests arranged directly with our staff.</p>
+          <span class="price-tag">Open Ticket for Quote</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">✧ How to Book ✧</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h4>Join Discord</h4>
+          <p style="color:#cbd5e1; font-size:0.9rem;">Enter our server and check available companions &amp; rates.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h4>Submit Request</h4>
+          <p style="color:#cbd5e1; font-size:0.9rem;">Pick your game, server region, and preferred time slot.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h4>Confirm &amp; Play</h4>
+          <p style="color:#cbd5e1; font-size:0.9rem;">Complete payment via our official link and hop into lobby.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-box">
+      <h3>⋆⋅☆⋅⋆ Club Guidelines &amp; Booking Info</h3>
+      <ul>
+        <li>All orders are scheduled with clear time-zone confirmation before payment.</li>
+        <li>Please open an official ticket in our Discord server—never send payments to unverified DMs.</li>
+        <li>Rescheduling is available with advance notice prior to your booked session start time.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div class="divider">─── ⋆⋅☆⋅⋆ ───</div>
+      &copy; 2026 SHIYUE CLUB (誓约). All rights reserved.
+    </footer>
+  </div>
 
 </body>
 </html>
