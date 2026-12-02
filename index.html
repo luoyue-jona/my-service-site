@@ -6,14 +6,13 @@
   <title>SHIYUE CLUB ✦ 誓约</title>
   <style>
     :root {
-      --bg-deep: #090b1a;
-      --bg-mid: #131838;
+      --bg-deep: #070913;
       --accent-blue: #60a5fa;
       --accent-purple: #a855f7;
       --accent-soft: #c4b5fd;
       --text-white: #f8fafc;
       --text-muted: #cbd5e1;
-      --glass-bg: rgba(23, 28, 62, 0.55);
+      --glass-bg: rgba(23, 28, 62, 0.58);
       --glass-border: rgba(168, 85, 247, 0.35);
     }
 
@@ -74,7 +73,7 @@
     .wrapper {
       position: relative;
       z-index: 1;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -82,7 +81,7 @@
     /* Hero Section */
     header {
       text-align: center;
-      padding: 80px 20px 55px;
+      padding: 75px 20px 45px;
     }
 
     .badge {
@@ -94,7 +93,7 @@
       color: #bae6fd;
       font-size: 0.85rem;
       letter-spacing: 1.5px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     h1 {
@@ -109,8 +108,8 @@
     }
 
     .tagline {
-      max-width: 600px;
-      margin: 0 auto 28px;
+      max-width: 620px;
+      margin: 0 auto 24px;
       color: var(--text-muted);
       font-size: 1.05rem;
     }
@@ -119,8 +118,9 @@
       color: var(--accent-soft);
       letter-spacing: 6px;
       font-size: 0.9rem;
-      margin: 18px 0 28px;
+      margin: 18px 0 26px;
       opacity: 0.85;
+      text-align: center;
     }
 
     .btn-group {
@@ -138,6 +138,8 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
       box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -163,20 +165,19 @@
       background: rgba(168, 85, 247, 0.2);
     }
 
-    /* Section Titles */
     .section-title {
       text-align: center;
       font-size: 1.5rem;
-      margin: 50px 0 24px;
+      margin: 52px 0 24px;
       color: #e0e7ff;
       letter-spacing: 1px;
     }
 
-    /* Glass Cards */
-    .grid {
+    /* Game Cards */
+    .game-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
     }
 
     .card {
@@ -195,27 +196,47 @@
       border-color: rgba(96, 165, 250, 0.75);
     }
 
-    .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-      display: block;
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
-    .card h3 {
+    .game-title {
+      font-size: 1.25rem;
+      font-weight: 700;
       color: #ffffff;
-      margin-bottom: 8px;
-      font-size: 1.15rem;
     }
 
-    .card p {
+    .server-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      color: #e9d5ff;
+    }
+
+    .mode-list {
+      list-style: none;
+      margin: 14px 0 18px;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
+      font-size: 0.94rem;
+    }
+
+    .mode-list li {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .mode-list li:last-child {
+      border-bottom: none;
     }
 
     .price-tag {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 8px;
       background: rgba(96, 165, 250, 0.16);
       color: #93c5fd;
@@ -223,12 +244,106 @@
       font-size: 0.9rem;
     }
 
-    /* Steps Box */
-    .steps {
+    /* Interactive Price Estimator */
+    .estimator-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: #c4b5fd;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      border-color: #60a5fa;
+    }
+
+    .addons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .addon-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+    }
+
+    .result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(196, 181, 253, 0.4);
+    }
+
+    .total-label {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .total-amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      color: #93c5fd;
       margin-top: 10px;
+      text-align: right;
+      min-height: 20px;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
     }
 
     .step-item {
@@ -251,7 +366,7 @@
       margin-bottom: 10px;
     }
 
-    /* Notice / Rules Box */
+    /* Notice Box */
     .notice-box {
       margin-top: 45px;
       padding: 24px 28px;
@@ -293,53 +408,125 @@
       <div class="badge">🦋 ASIA • NA • EU SERVERS</div>
       <h1>SHIYUE CLUB ✦ 誓约</h1>
       <p class="tagline">
-        Your dreamy gaming companion &amp; team hub. Friendly teammates, rank support, and multi-timezone hosting tailored to your schedule.
+        Your dreamy gaming companion &amp; squad hub for Identity V and Honor of Kings. Friendly teammates, rank support, and multi-timezone hosting.
       </p>
       <div class="divider">─── ⋆⋅☆⋅⋆ ───</div>
       <div class="btn-group">
-        <a href="#services" class="btn-primary">✦ Explore Services</a>
+        <a href="#estimator" class="btn-primary">✦ Estimate Price</a>
         <a href="https://discord.com" target="_blank" class="btn-secondary">Join Our Discord</a>
       </div>
     </header>
 
-    <section id="services">
-      <h2 class="section-title">✧ Featured Services ✧</h2>
-      <div class="grid">
+    <!-- Game Cards Section -->
+    <section id="games">
+      <h2 class="section-title">✧ Supported Games ✧</h2>
+      <div class="game-grid">
         <div class="card">
-          <span class="card-icon">🌙</span>
-          <h3>Companion &amp; Duo Sessions</h3>
-          <p>Chill voice-chat games, casual matches, or late-night sessions with verified, friendly companions.</p>
-          <span class="price-tag">Hourly / Per Match</span>
+          <div class="game-header">
+            <span class="game-title">🎭 Identity V · 第五人格</span>
+            <span class="server-pill">NA/EU • Asia</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Duo/squad matches, social deduction lobbies, and badge/rank grinding with verified players.
+          </p>
+          <ul class="mode-list">
+            <li>✦ Quick Match &amp; Rank Duo / Team</li>
+            <li>✦ Copycat (模仿者游戏) &amp; Custom Lobbies</li>
+            <li>✦ Voice Chat &amp; Chill Late-Night Sessions</li>
+          </ul>
+          <span class="price-tag">From £6 / hr · $8 / hr</span>
         </div>
 
         <div class="card">
-          <span class="card-icon">🦋</span>
-          <h3>Rank &amp; Team Hosting</h3>
-          <p>Coordinated squad runs and dedicated team lobbies across Asia, NA, and EU time zones.</p>
-          <span class="price-tag">Custom Packages</span>
-        </div>
-
-        <div class="card">
-          <span class="card-icon">✨</span>
-          <h3>VIP &amp; Custom Orders</h3>
-          <p>Long-term bookings, event teams, or tailored requests arranged directly with our staff.</p>
-          <span class="price-tag">Open Ticket for Quote</span>
+          <div class="game-header">
+            <span class="game-title">⚔️ Honor of Kings · 王者荣耀</span>
+            <span class="server-pill">Global • CN</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Coordinated ranked climbs, lane synergy, and full 5-stack hosting across time zones.
+          </p>
+          <ul class="mode-list">
+            <li>✦ Ranked Duo / Trio / 5v5 Squads</li>
+            <li>✦ All Roles &amp; Lane Support Available</li>
+            <li>✦ Casual Matches &amp; Event Missions</li>
+          </ul>
+          <span class="price-tag">From £6 / hr · $8 / hr</span>
         </div>
       </div>
     </section>
 
+    <!-- Interactive Price Estimator -->
+    <section id="estimator">
+      <h2 class="section-title">✧ Interactive Price Estimator ✧</h2>
+      <div class="estimator-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="gameSelect">Select Game</label>
+            <select id="gameSelect" onchange="calculatePrice()">
+              <option value="Identity V (第五人格)">Identity V (第五人格)</option>
+              <option value="Honor of Kings (王者荣耀)">Honor of Kings (王者荣耀)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tierSelect">Service Type</label>
+            <select id="tierSelect" onchange="calculatePrice()">
+              <option value="6">Casual / Companion Duo (£6/hr)</option>
+              <option value="8">Rank Climb / Competitive (£8/hr)</option>
+              <option value="12">Full Squad / VIP Host (£12/hr)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="hoursInput">Duration (Hours)</label>
+            <input type="number" id="hoursInput" min="1" max="12" value="2" onchange="calculatePrice()" oninput="calculatePrice()">
+          </div>
+
+          <div class="form-group">
+            <label for="currencySelect">Currency</label>
+            <select id="currencySelect" onchange="calculatePrice()">
+              <option value="GBP">GBP (£)</option>
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="addons">
+          <label class="addon-chip">
+            <input type="checkbox" id="voiceAddon" onchange="calculatePrice()">
+            <span>🎙️ Priority Voice Chat (+£1/hr)</span>
+          </label>
+          <label class="addon-chip">
+            <input type="checkbox" id="rushAddon" onchange="calculatePrice()">
+            <span>⚡ Priority Fast-Match (+£2 flat)</span>
+          </label>
+        </div>
+
+        <div class="result-bar">
+          <div>
+            <div class="total-label">Estimated Session Total</div>
+            <div class="total-amount" id="totalDisplay">£12.00</div>
+          </div>
+          <button class="btn-primary" onclick="copyOrderSummary()">📋 Copy Quote for Discord</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback"></div>
+      </div>
+    </section>
+
+    <!-- How to Book -->
     <section>
       <h2 class="section-title">✧ How to Book ✧</h2>
       <div class="steps">
         <div class="step-item">
           <div class="step-num">1</div>
-          <h4>Join Discord</h4>
-          <p style="color:#cbd5e1; font-size:0.9rem;">Enter our server and check available companions &amp; rates.</p>
+          <h4>Estimate &amp; Copy</h4>
+          <p style="color:#cbd5e1; font-size:0.9rem;">Use the calculator above and copy your session summary.</p>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
-          <h4>Submit Request</h4>
-          <p style="color:#cbd5e1; font-size:0.9rem;">Pick your game, server region, and preferred time slot.</p>
+          <h4>Open a Ticket</h4>
+          <p style="color:#cbd5e1; font-size:0.9rem;">Join our Discord, paste your quote, and confirm server/time zone.</p>
         </div>
         <div class="step-item">
           <div class="step-num">3</div>
@@ -349,12 +536,13 @@
       </div>
     </section>
 
+    <!-- Guidelines -->
     <section class="notice-box">
       <h3>⋆⋅☆⋅⋆ Club Guidelines &amp; Booking Info</h3>
       <ul>
+        <li>Final rates may vary slightly depending on rank tier or special event requests.</li>
         <li>All orders are scheduled with clear time-zone confirmation before payment.</li>
         <li>Please open an official ticket in our Discord server—never send payments to unverified DMs.</li>
-        <li>Rescheduling is available with advance notice prior to your booked session start time.</li>
       </ul>
     </section>
 
@@ -363,6 +551,44 @@
       &copy; 2026 SHIYUE CLUB (誓约). All rights reserved.
     </footer>
   </div>
+
+  <script>
+    const rates = {
+      GBP: { symbol: '£', mult: 1 },
+      USD: { symbol: '$', mult: 1.3 },
+      CNY: { symbol: '¥', mult: 9.2 }
+    };
+
+    function calculatePrice() {
+      const baseHourly = parseFloat(document.getElementById('tierSelect').value);
+      const hours = Math.max(1, parseInt(document.getElementById('hoursInput').value) || 1);
+      const currency = document.getElementById('currencySelect').value;
+      const voice = document.getElementById('voiceAddon').checked ? 1 : 0;
+      const rush = document.getElementById('rushAddon').checked ? 2 : 0;
+
+      const gbpTotal = (baseHourly + voice) * hours + rush;
+      const converted = (gbpTotal * rates[currency].mult).toFixed(2);
+      document.getElementById('totalDisplay').textContent = `${rates[currency].symbol}${converted}`;
+    }
+
+    function copyOrderSummary() {
+      const game = document.getElementById('gameSelect').value;
+      const tierText = document.getElementById('tierSelect').selectedOptions[0].text;
+      const hours = document.getElementById('hoursInput').value;
+      const total = document.getElementById('totalDisplay').textContent;
+      const voice = document.getElementById('voiceAddon').checked ? 'Yes' : 'No';
+      const rush = document.getElementById('rushAddon').checked ? 'Yes' : 'No';
+
+      const summary = `✦ SHIYUE CLUB QUOTE ✦\nGame: ${game}\nService: ${tierText}\nDuration: ${hours} hr(s)\nVoice Chat: ${voice} | Priority Match: ${rush}\nEstimated Total: ${total}`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        document.getElementById('copyFeedback').textContent = '✓ Quote copied! Paste it into a ticket on Discord.';
+        setTimeout(() => {
+          document.getElementById('copyFeedback').textContent = '';
+        }, 3500);
+      });
+    }
+  </script>
 
 </body>
 </html>
